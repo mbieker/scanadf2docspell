@@ -27,7 +27,8 @@ class Exporter:
     def upload_doc(self):
         print('upload to docspell ...')
         url = f'{self.config.docspell_url}/api/v1/open/upload/item/{self.config.api_key}'
-        return_value = requests.post(url, files={
+        cert = (self.config.cert_file_path, self.config.key_file_path)
+        return_value = requests.post(url, cert=cert, files={
             'file': open(Path('scans') / f'{self.config.name}.pdf', 'rb')
         })
         if return_value.status_code != 200:

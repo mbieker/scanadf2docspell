@@ -18,12 +18,13 @@ class Scanner:
         color_mode = 'Color' if self.config.color else 'Gray'
         print(f'scan all pages using color mode: "{color_mode}" and source: {source} ...')
         device_filter = f'-d {self.config.device}' if self.config.device else ''
-        if self.config.flatbed:
+        if self.config.long:
             batch_start = f'--batch-start {self.config.start_count}' if self.config.start_count else ''
-            scan_command = f'scanimage {device_filter} --mode {color_mode} --source Flatbed --resolution {self.config.resolution} {batch_start} --batch={filepath} --batch-prompt -x 210 -y 297'
+            scan_command = f'scanimage {device_filter} --mode {color_mode} --resolution {self.config.resolution} {batch_start} --batch={filepath} --duplex=yes --paper-size=user_def -y 1000 -x 216'
+
         else:
-            start_count = f'--start-count {self.config.start_count}' if self.config.start_count else ''
-            scan_command = f'scanadf {device_filter} {start_count} --mode {color_mode} --source {source} --resolution {self.config.resolution} -o {filepath}'
+            batch_start = f'--batch-start {self.config.start_count}' if self.config.start_count else ''
+            scan_command = f"scanimage {device_filter} --mode {color_mode} --resolution {self.config.resolution} {batch_start} --batch={filepath} --duplex={'yes' if self.config.duplex else 'no'} --paper-size=a4"
         print(scan_command)
         system(scan_command)
 

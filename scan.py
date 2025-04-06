@@ -33,6 +33,8 @@ if __name__ == '__main__':
     parser.add('-d', '--duplex', action='store_true', help='Scan front and back pages')
     parser.add('-f', '--flatbed', action='store_true',
                help='Scan from flatbed and using scanimage\'s batch mode instead of scanadf.')
+    parser.add('-l', '--long', action='store_true',
+               help='Scan longer than A4 paper')
     parser.add('-c', '--color', action='store_true', help='Do a colored scan')
     parser.add('--keep_scans', action='store_true', help='Do not delete raw scans')
     parser.add('--keep_pdf', action='store_true', help='Do not delete combined pdf')
@@ -53,5 +55,9 @@ if __name__ == '__main__':
                help='By default length of the scans is trimmed to DIN A4 ratio. Enable this to skip trimming page lengths.')
     parser.add('--start_count', type=int,
                help='Overwrite the first page number. Useful if the scan was canceled and you want to resume a scan.')
+    parser.add('--cert_file_path', type=str,
+               help='Path to TLS client certificate')
+    parser.add('--key_file_path', type=str,
+               help='Path to key for TLS client certificate')
     args = parser.parse_args()
     main(config=args)
